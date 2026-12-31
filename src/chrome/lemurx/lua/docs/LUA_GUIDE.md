@@ -776,7 +776,7 @@ lemurx.net.addRule({
 local h = lemurx.ui.h
 lemurx.timer.every(60000, function()
     -- 异步 fetch：网络慢也不会卡住别的脚本
-    lemurx.http.fetch("https://api.exchangerate.host/latest?base=USD&symbols=CNY", nil, function(r)
+    lemurx.http.fetch("https://allratestoday.com/api/compat/exchangerate-host/latest?base=USD&symbols=CNY", nil, function(r)
         if r.ok then
             local rate = r.body:match('"CNY":([%d%.]+)')
             lemurx.ui.render("page.float", h("text", { id = "fx", text = "USD/CNY " .. rate,

@@ -512,7 +512,7 @@ end)</code></pre></div>
           <div class="code"><div class="code__bar"><b>fx.lua</b><button class="copy" type="button">Copy</button></div>
 <pre><code class="lang-lua">local h = lemurx.ui.h
 lemurx.timer.every(60000, function()
-    lemurx.http.fetch("https://api.exchangerate.host/latest?base=USD&symbols=CNY", nil, function(r)
+    lemurx.http.fetch("https://allratestoday.com/api/compat/exchangerate-host/latest?base=USD&symbols=CNY", nil, function(r)
         if not r.ok then return end
         local rate = r.body:match('"CNY":([%d%.]+)')
         lemurx.ui.render("page.float", h("text", { id = "fx", text = "USD/CNY " .. rate,
